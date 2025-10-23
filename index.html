@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhenyffer Dayane - Fotografia Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="IMG_2473 (2).PNG" alt="Logo J D - Jhenyffer Dayane Fotografia">
+        <h1>Jhenyffer Dayane</h1>
+        <nav aria-label="Navegação Principal">
+            <a href="#sobre">Sobre</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <h2>Sobre Mim</h2>
+            <p>
+                Minha missão é eternizar as emoções e a verdade por trás de cada olhar. Sou Jhenyffer Dayane, fotógrafa especializada em capturar a **intimidade de casais** e a **beleza autêntica em retratos e ensaios lifestyle**. Acredito que a fotografia deve ser leve, espontânea e contar a sua história de uma forma única. Permita-me transformar seus momentos mais preciosos em lembranças com arte e sensibilidade.
+            </p>
+        </section>
+
+        <section id="portfolio">
+            <h2>Portfólio de Imagens</h2>
+            
+            <figure class="carousel">
+                <figcaption style="display: none;">Coleção de trabalhos fotográficos de casais, lifestyle e retratos.</figcaption>
+                
+                <img src="IMG_1909.PNG" alt="Retrato feminino com livro e xícara" class="active">
+                <img src="IMG_1910.PNG" alt="Retrato feminino sorrindo ao lado de livros">
+                <img src="IMG_1634.PNG" alt="Casal abraçado em preto e branco na janela"> 
+                <img src="IMG_1914.PNG" alt="Casal sentado no chão, troca de olhares">
+                <img src="IMG_1904.PNG" alt="Casal em beijo íntimo em preto e branco">
+                <img src="IMG_1903.PNG" alt="Casal em close-up, homem beijando a bochecha da mulher"> 
+                <img src="IMG_1902.PNG" alt="Retrato feminino em vestido verde, rindo ao ar livre">
+                <img src="IMG_1901.PNG" alt="Retrato feminino em pé, sorrindo em meio à natureza">
+                <img src="IMG_1906.PNG" alt="Detalhe das mãos de um casal se abraçando">
+                <img src="IMG_1908.PNG" alt="Retrato feminino lendo livro e tomando café">
+                <img src="IMG_1900.PNG" alt="Retrato feminino em vestido lilás, sentado ao ar livre">
+
+                <img src="IMG_1916.PNG" alt="Retrato de casal sorrindo ao ar livre">
+                <img src="IMG_1920.PNG" alt="Retrato feminino em vestido ao ar livre">
+
+                
+                <button class="prev" onclick="moveSlide(-1)" aria-label="Imagem Anterior">&#10094;</button>
+                <button class="next" onclick="moveSlide(1)" aria-label="Próxima Imagem">&#10095;</button>
+            </figure>
+        </section>
+
+        <section id="contato" class="contact">
+            <h2>Entre em Contato</h2>
+            <p>Transforme seus momentos em arte. Vamos conversar!</p>
+            <a href="mailto:jhenydayane12@gmail.com" target="_blank">📧 E-mail</a>
+            <a href="https://wa.me/5544999053080" target="_blank">📱 WhatsApp</a>
+            <a href="https://www.instagram.com/jhenyffer_fotografa/" target="_blank">📸 Instagram</a>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 Jhenyffer Dayane | Fotografia
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel img');
+        
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            if (slides.length > 0) {
+                slides[index].classList.add('active');
+            }
+        }
+
+        function moveSlide(step) {
+            currentSlide += step;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            showSlide(currentSlide);
+        }
+
+        // Garante que a primeira imagem aparece ao carregar a página
+        if (slides.length > 0) {
+            slides[0].classList.add('active');
+        }
+
+        // Inicia a troca automática das imagens a cada 5 segundos
+        if (slides.length > 1) {
+             setInterval(() => moveSlide(1), 5000);
+        }
+    </script>
+</body>
+</html>
